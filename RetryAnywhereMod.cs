@@ -44,6 +44,18 @@ public class RetryAnywhereMod : BloonsTD6Mod
         }
     }
 
+    [HarmonyPatch(typeof(DefeatScreen), nameof(DefeatScreen.Open))]
+    internal static class DefeatScreen_Open
+    {
+        [HarmonyPostfix]
+        private static void Postfix(DefeatScreen __instance)
+        {
+            if (InGame.Bridge?.IsSpectatorMode == true) return;
+
+            __instance.retryLastRoundButton.gameObject.SetActive(true);
+        }
+    }
+
     [HarmonyPatch(typeof(ReadonlyInGameData), nameof(ReadonlyInGameData.IsCreationMode), MethodType.Getter)]
     internal static class ReadonlyInGameData_IsCreationMode
     {
